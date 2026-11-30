@@ -1,0 +1,225 @@
+/* ==========================================================================
+   School MAX — Estilos Globales Compartidos (Tema Claro y Oscuro)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Colores institucionales (invariables en la identidad de marca) */
+  --color-primary: #005555;
+  --color-primary-dark: #004444;
+  --color-primary-deep: #003333;
+  --color-secondary: #083B68;
+  --color-accent: #E3A140;
+
+  /* Superficies y tokens semánticos — Modo Claro (original exacto) */
+  --sm-primary: 0 85 85;                 /* #005555 */
+  --sm-on-primary: 255 255 255;          /* #FFFFFF */
+  --sm-primary-container: 204 238 238;   /* #CCEEEE */
+  --sm-on-primary-container: 0 51 51;    /* #003333 */
+
+  --sm-secondary: 8 59 104;              /* #083B68 */
+  --sm-on-secondary: 255 255 255;        /* #FFFFFF */
+  --sm-secondary-container: 204 226 239; /* #CCE2EF */
+  --sm-on-secondary-container: 4 30 52;  /* #041E34 */
+
+  --sm-tertiary: 131 85 0;               /* #835500 */
+  --sm-on-tertiary: 255 255 255;         /* #FFFFFF */
+  --sm-tertiary-container: 250 225 163;  /* #FAE1A3 */
+  --sm-on-tertiary-container: 69 43 0;   /* #452B00 */
+
+  --sm-background: 246 246 246;          /* #F6F6F6 */
+  --sm-on-background: 23 29 29;          /* #171D1D */
+  --sm-surface: 255 255 255;             /* #FFFFFF */
+  --sm-surface-lowest: 255 255 255;      /* #FFFFFF */
+  --sm-surface-low: 251 251 251;         /* #FBFBFB */
+  --sm-surface-container: 246 246 246;   /* #F6F6F6 */
+  --sm-surface-high: 243 243 243;        /* #F3F3F3 */
+  --sm-surface-highest: 239 239 239;     /* #EFEFEF */
+
+  --sm-on-surface: 23 29 29;             /* #171D1D */
+  --sm-on-surface-variant: 63 73 72;     /* #3F4948 */
+  --sm-outline: 111 121 120;             /* #6F7978 */
+  --sm-outline-variant: 213 219 219;     /* #D5DBDB */
+
+  --sm-error: 186 26 26;                 /* #BA1A1A */
+  --sm-on-error: 255 255 255;            /* #FFFFFF */
+  --sm-error-container: 255 218 213;     /* #FFDAD5 */
+  --sm-on-error-container: 147 0 9;      /* #930009 */
+
+  --sm-success: 0 109 48;                /* #006D30 */
+  --sm-on-success: 255 255 255;          /* #FFFFFF */
+  --sm-success-container: 197 255 202;   /* #C5FFCA */
+  --sm-on-success-container: 0 33 10;    /* #00210A */
+
+  --sm-warning: 144 77 0;                /* #904D00 */
+  --sm-on-warning: 255 255 255;          /* #FFFFFF */
+  --sm-warning-container: 255 220 195;   /* #FFDCC3 */
+  --sm-on-warning-container: 47 21 0;    /* #2F1500 */
+
+  --color-surface: #FFFFFF;
+  --color-background: #F6F6F6;
+  --color-outline-variant: #D5DBDB;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Mantiene el verde/azul/dorado institucional en acentos y botones; adapta fondos y textos para contraste oscuro */
+  --sm-primary: 0 137 137;               /* Variante legible del verde institucional sobre oscuro */
+  --sm-on-primary: 255 255 255;
+  --sm-primary-container: 0 68 68;       /* #004444 */
+  --sm-on-primary-container: 204 238 238;/* #CCEEEE */
+
+  --sm-secondary: 126 182 217;           /* Variante legible del azul institucional sobre oscuro */
+  --sm-on-secondary: 4 30 52;
+  --sm-secondary-container: 14 55 92;
+  --sm-on-secondary-container: 204 226 239;
+
+  --sm-tertiary: 227 161 64;             /* #E3A140 dorado logo */
+  --sm-on-tertiary: 38 24 0;
+  --sm-tertiary-container: 79 52 10;
+  --sm-on-tertiary-container: 250 225 163;
+
+  --sm-background: 15 20 20;             /* #0F1414 */
+  --sm-on-background: 230 236 236;       /* #E6ECEC */
+  --sm-surface: 22 29 29;                /* #161D1D */
+  --sm-surface-lowest: 18 24 24;
+  --sm-surface-low: 27 36 36;
+  --sm-surface-container: 31 41 41;
+  --sm-surface-high: 37 49 49;
+  --sm-surface-highest: 45 58 58;
+
+  --sm-on-surface: 230 236 236;
+  --sm-on-surface-variant: 170 184 183;
+  --sm-outline: 118 134 133;
+  --sm-outline-variant: 50 64 64;
+
+  --sm-error: 255 138 128;
+  --sm-on-error: 65 0 2;
+  --sm-error-container: 110 20 20;
+  --sm-on-error-container: 255 218 213;
+
+  --sm-success: 102 217 148;
+  --sm-on-success: 0 33 10;
+  --sm-success-container: 13 79 42;
+  --sm-on-success-container: 197 255 202;
+
+  --sm-warning: 242 176 94;
+  --sm-on-warning: 47 21 0;
+  --sm-warning-container: 92 51 8;
+  --sm-on-warning-container: 255 220 195;
+
+  --color-surface: #161D1D;
+  --color-background: #0F1414;
+  --color-outline-variant: #324040;
+}
+
+/* Mantener botones primarios exactamente en el verde institucional #005555 en ambos temas */
+html.dark .bg-primary {
+  background-color: var(--color-primary);
+}
+
+html.dark .logo-brand {
+  background-color: #ffffff;
+  padding: 3px;
+  border-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Material Symbols alignment & sizing normalization */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Native <dialog> modal polish */
+dialog::backdrop {
+  background-color: rgba(23, 29, 29, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+dialog[open] {
+  animation: modal-fade-in 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Toast notification animation */
+.toast-visible {
+  animation: toast-slide-in 180ms ease-out;
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive mobile sidebar overlay */
+@media (max-width: 1023px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+}
+
+/* Print styles for boletines and reportes */
+@media print {
+  :root,
+  html.dark {
+    color-scheme: light;
+  }
+
+  aside,
+  header button,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #171D1D !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Principal — School MAX</title>
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo-school-max.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background text-on-background font-body">
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/40 lg:hidden" aria-hidden="true"></div>
+  <div class="min-h-screen flex">
+    <!-- Persistent Sidebar Navigation -->
+    <aside class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+      <div class="flex flex-col gap-6 p-5">
+        <a href="panel-principal.html" class="flex items-center gap-3 px-2">
+          <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-11 w-auto object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary" data-design-text-token="title-md">SCHOOL MAX</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gestión Escolar</span>
+          </div>
+        </a>
+
+        <nav aria-label="Módulos del sistema" class="flex flex-col gap-1">
+          <a href="panel-principal.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Panel Principal</span>
+          </a>
+          <a href="usuarios.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Usuarios</span>
+          </a>
+          <a href="matriculas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-lg">Matrículas</span>
+          </a>
+          <a href="cursos.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Cursos</span>
+          </a>
+          <a href="notas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span>
+            <span data-design-text-token="label-lg">Notas</span>
+          </a>
+          <a href="boletines.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Boletines</span>
+          </a>
+          <a href="reportes.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Reportes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-3">
+        <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+          <span data-design-text-token="label-md">Portal Institucional</span>
+        </a>
+        <a href="iniciar-sesion.html" data-logout class="flex items-center gap-2.5 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Shell Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Panel Principal</h1>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: 2025-1</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span data-theme-label class="hidden sm:inline">Oscuro</span>
+          </button>
+          <span id="header-role-badge" class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+            Rol: Administrador
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-gutter-xl">
+        <!-- Welcome Banner -->
+        <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">¡Bienvenido a SCHOOL MAX!</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Resumen académico y operativo del periodo lectivo activo 2025-1.
+            </p>
+          </div>
+          <a href="matriculas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Nueva matrícula</span>
+          </a>
+        </section>
+
+        <!-- Indicadores métricos -->
+        <section aria-labelledby="kpi-heading" class="flex flex-col gap-4">
+          <h2 id="kpi-heading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Indicadores métricos</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Estudiantes</span>
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">school</span>
+              </header>
+              <p id="kpi-students" class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">245</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Profesores</span>
+                <span class="material-symbols-outlined text-secondary" aria-hidden="true">co_present</span>
+              </header>
+              <p id="kpi-teachers" class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">32</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cursos</span>
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">menu_book</span>
+              </header>
+              <p id="kpi-courses" class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">18</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-3">
+              <header class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Promedio general</span>
+                <span class="material-symbols-outlined text-dorado-oscuro" aria-hidden="true">workspace_premium</span>
+              </header>
+              <p id="kpi-average" class="font-headline text-display-lg text-primary tabular-nums" data-design-text-token="display-lg">4.15</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Avisos recientes + Accesos rápidos -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <section class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Avisos recientes</h2>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Calendario institucional</span>
+            </header>
+            <ul class="divide-y divide-outline-variant">
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Reunión de padres de familia</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">20 de mayo</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dorado-logo shrink-0"></span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Entrega de boletines de calificaciones</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">30 de mayo</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cierre de planillas Periodo 1</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">26 de mayo</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <header class="border-b border-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Accesos rápidos</h2>
+            </header>
+            <div class="flex flex-col gap-3">
+              <a href="notas.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-4 flex items-center justify-between gap-3 hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+                  </span>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Registrar nota</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="boletines.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-4 flex items-center justify-between gap-3 hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+                  </span>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Generar boletín</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="reportes.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-4 flex items-center justify-between gap-3 hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+                  </span>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ver reportes</span>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/panel-principal.js"></script>
+</body>
+</html>

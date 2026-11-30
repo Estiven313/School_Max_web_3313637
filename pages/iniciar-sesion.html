@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — School MAX</title>
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo-school-max.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background text-on-background font-body">
+  <div class="min-h-screen flex flex-col justify-between gap-8 p-6">
+    <!-- Top Back Link -->
+    <header class="max-w-md w-full mx-auto pt-4 flex items-center justify-between gap-3">
+      <a href="../index.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        Volver al portal institucional
+      </a>
+      <button type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change">
+        <span data-theme-icon class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        <span data-theme-label>Oscuro</span>
+      </button>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto">
+      <section class="bg-surface border border-outline-variant rounded-lg p-8 flex flex-col gap-6">
+        <div class="flex flex-col items-center text-center gap-3">
+          <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-20 w-auto object-contain">
+          <span class="font-label text-label-sm text-secondary tracking-wide" data-design-text-token="label-sm">SISTEMA ESCOLAR SAAS</span>
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Iniciar Sesión</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Ingresa tu usuario y contraseña para entrar al sistema.
+          </p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-4" novalidate>
+          <!-- Rol de acceso -->
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tipo de perfil</span>
+            <select id="login-role" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="admin">Administrador / Docente</option>
+              <option value="familia">Estudiante / Acudiente</option>
+            </select>
+          </label>
+
+          <!-- Usuario -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Usuario</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">person</span>
+              <input id="login-user" type="text" required placeholder="admin.general / docente.id" value="admin.general" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:ring-2 focus:ring-primary-container transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Contraseña -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Contraseña</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Ingresa tu contraseña" value="••••••••••••" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:ring-2 focus:ring-primary-container transition-colors duration-state-change">
+              <button type="button" id="toggle-password" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 text-on-surface-variant hover:text-on-surface p-1 rounded">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Recordar + Olvidaste contraseña -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="login-remember" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Recordar usuario</span>
+            </label>
+            <a href="recuperar-contrasena.html" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+
+          <div id="login-alert" class="hidden rounded p-3 bg-error-container text-on-error-container font-body text-body-sm" role="alert"></div>
+
+          <!-- Primary CTA -->
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-verde-oscuro active:bg-verde-profundo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">INICIAR SESIÓN</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-md w-full mx-auto pb-4 text-center">
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        Acceso seguro institucional • School MAX v2.4
+      </p>
+    </footer>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/iniciar-sesion.js"></script>
+</body>
+</html>

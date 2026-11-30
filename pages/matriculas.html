@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Matrículas — School MAX</title>
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo-school-max.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background text-on-background font-body">
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/40 lg:hidden" aria-hidden="true"></div>
+  <div class="min-h-screen flex">
+    <!-- Persistent Sidebar Navigation -->
+    <aside class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+      <div class="flex flex-col gap-6 p-5">
+        <a href="panel-principal.html" class="flex items-center gap-3 px-2">
+          <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-11 w-auto object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary" data-design-text-token="title-md">SCHOOL MAX</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gestión Escolar</span>
+          </div>
+        </a>
+
+        <nav aria-label="Módulos del sistema" class="flex flex-col gap-1">
+          <a href="panel-principal.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Panel Principal</span>
+          </a>
+          <a href="usuarios.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Usuarios</span>
+          </a>
+          <a href="matriculas.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="label-lg">Matrículas</span>
+          </a>
+          <a href="cursos.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Cursos</span>
+          </a>
+          <a href="notas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span>
+            <span data-design-text-token="label-lg">Notas</span>
+          </a>
+          <a href="boletines.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Boletines</span>
+          </a>
+          <a href="reportes.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Reportes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-3">
+        <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+          <span data-design-text-token="label-md">Portal Institucional</span>
+        </a>
+        <a href="iniciar-sesion.html" data-logout class="flex items-center gap-2.5 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Shell Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Flujo de Matrículas</h1>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: 2025-1</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span data-theme-label class="hidden sm:inline">Oscuro</span>
+          </button>
+          <span id="header-role-badge" class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+            Rol: Administrador
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-gutter-lg">
+        <!-- Sequential Enrollment Card -->
+        <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div>
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Proceso secuencial de inscripción</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Busca al estudiante, valida su historial y asigna el curso correspondiente.</p>
+            </div>
+          </header>
+
+          <form id="enroll-form" class="flex flex-col gap-5">
+            <!-- Step 1 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">1. Buscar estudiante</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Encontrar rápidamente al estudiante</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="enroll-search" type="text" value="EST-2025-089" placeholder="Ingresar documento o código estudiantil..." class="flex-1 rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:ring-2 focus:ring-primary-container">
+                <button type="button" id="btn-find-student" class="px-4 py-2.5 rounded border border-outline-variant bg-surface text-primary font-label text-label-lg hover:bg-primary-container/40">
+                  Buscar
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">2. Ver datos del estudiante</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Revisar información previa</span>
+              </div>
+              <div id="student-preview" class="rounded border border-outline-variant bg-surface-container-low p-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <span class="font-body text-body-md text-on-surface"><strong>Nombre:</strong> <span id="prev-name">Juan Camilo Pérez</span></span>
+                <span class="font-body text-body-md text-on-surface tabular-nums"><strong>Código:</strong> <span id="prev-code">EST-2025-089</span></span>
+                <span class="font-body text-body-md text-on-surface"><strong>Grado anterior:</strong> <span id="prev-grade">9° Grado</span></span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Estado: Promovido</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">3. Seleccionar curso</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Escoger curso a matricular</span>
+              </div>
+              <select id="enroll-course" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="10° Grado - Grupo A (Jornada Mañana)">Curso: 10° Grado - Grupo A (Jornada Mañana)</option>
+                <option value="10° Grado - Grupo B (Jornada Tarde)">Curso: 10° Grado - Grupo B (Jornada Tarde)</option>
+                <option value="11° Grado - Grupo A (Jornada Mañana)">Curso: 11° Grado - Grupo A (Jornada Mañana)</option>
+                <option value="9° Grado - Grupo A (Jornada Mañana)">Curso: 9° Grado - Grupo A (Jornada Mañana)</option>
+              </select>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">GUARDAR MATRÍCULA</span>
+            </button>
+          </form>
+        </section>
+
+        <div id="enroll-toast" class="hidden" role="status"></div>
+
+        <!-- CRUD Table of Registered Enrollments -->
+        <section class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Matrículas registradas (2025-1)</h2>
+            <span id="enroll-count" class="font-label text-label-md text-on-surface-variant tabular-nums">3 matrículas activas</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Código</th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Estudiante</th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Curso asignado</th>
+                  <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Estado</th>
+                  <th scope="col" class="px-5 py-3.5 text-right font-label text-label-md text-on-surface-variant">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="enroll-tbody" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Editar Matrícula -->
+  <dialog id="edit-enroll-modal" class="rounded-lg bg-surface text-on-surface border border-outline-variant p-0 w-full max-w-md shadow-xl backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+      <h2 class="font-headline text-title-lg text-primary">Editar matrícula</h2>
+      <button type="button" id="close-edit-enroll" aria-label="Cerrar" class="w-8 h-8 rounded flex items-center justify-center hover:bg-surface-container-highest">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="edit-enroll-form" class="p-6 flex flex-col gap-4">
+      <input type="hidden" id="edit-enroll-code">
+      <p id="edit-enroll-student" class="font-body text-body-md text-on-surface font-medium"></p>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Curso asignado</span>
+        <select id="edit-enroll-course" class="rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="10° Grado - Grupo A (Jornada Mañana)">10° Grado - Grupo A (Jornada Mañana)</option>
+          <option value="10° Grado - Grupo B (Jornada Tarde)">10° Grado - Grupo B (Jornada Tarde)</option>
+          <option value="11° Grado - Grupo A (Jornada Mañana)">11° Grado - Grupo A (Jornada Mañana)</option>
+          <option value="9° Grado - Grupo A (Jornada Mañana)">9° Grado - Grupo A (Jornada Mañana)</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Estado</span>
+        <select id="edit-enroll-status" class="rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="Matriculado">Matriculado</option>
+          <option value="Pendiente pago">Pendiente pago</option>
+          <option value="Anulada">Anulada</option>
+        </select>
+      </label>
+      <footer class="flex justify-end gap-3 pt-4 border-t border-outline-variant">
+        <button type="button" id="cancel-edit-enroll" class="px-4 py-2 rounded border border-outline-variant bg-surface font-label text-label-lg">Cancelar</button>
+        <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg">Actualizar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/matriculas.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School MAX — Portal Institucional</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-school-max.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Institutional Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-12 w-auto object-contain">
+          <div class="hidden sm:flex flex-col">
+            <span class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">SCHOOL MAX</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Portal Institucional Educativo</span>
+          </div>
+        </a>
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <a href="#quienes-somos" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Quiénes somos</a>
+          <a href="#noticias" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Noticias</a>
+          <a href="#contacto" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contacto</a>
+          <button type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span data-theme-label class="hidden sm:inline">Oscuro</span>
+          </button>
+          <a href="pages/iniciar-sesion.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Iniciar sesión</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Hero Banner -->
+      <section class="bg-surface-container-low border-b border-outline-variant py-16 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <span class="inline-flex w-fit items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              Periodo Lectivo 2025-1 · Admisiones Abiertas
+            </span>
+            <h1 class="font-display text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+              BIENVENIDO A SCHOOL MAX
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Información general sobre la institución educativa, directivas, admisiones y comunidad. Plataforma integral para el seguimiento académico desde la matrícula hasta la evaluación.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="pages/iniciar-sesion.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ingresar al sistema</span>
+              </a>
+              <a href="#quienes-somos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface border border-outline-variant text-primary hover:bg-primary-container hover:border-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Conocer la institución</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="bg-surface border border-outline-variant rounded-lg p-8 flex flex-col items-center gap-3 text-center w-full max-w-xs">
+              <img src="assets/img/logo-school-max.jpg" alt="Escudo institucional School MAX" class="logo-brand w-40 h-auto object-contain">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Crecimiento, excelencia académica y formación integral centrada en el estudiante.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Institutional Grid -->
+      <section id="quienes-somos" class="max-w-6xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <header class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">account_balance</span>
+              </span>
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Quiénes somos</h2>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Historia, trayectoria académica y estructura organizacional de la institución. Más de 25 años acompañando el desarrollo educativo de nuestra comunidad estudiantil.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <header class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">emoji_events</span>
+              </span>
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Misión, visión y valores</h2>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Formación integral con valores éticos, rigor académico e innovación social. Preparamos a cada estudiante para aplicar sus conocimientos en la vida profesional.
+            </p>
+          </article>
+
+          <article id="noticias" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+            <header class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+              </span>
+              <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Noticias y eventos</h2>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Cronograma de actividades, circulares a padres de familia y actos cívicos. Próxima reunión general de padres: <span class="font-medium text-on-surface tabular-nums">20 de mayo de 2025</span>.
+            </p>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+                </span>
+                <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Enlaces rápidos</h2>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Acceso directo a calendario escolar, manual de convivencia, secretaría virtual y portal académico para docentes y administradores.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+              <a href="pages/iniciar-sesion.html" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Portal Académico →</a>
+              <a href="pages/recuperar-contrasena.html" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Soporte de Acceso →</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer id="contacto" class="bg-surface-container border-t border-outline-variant py-6 px-6">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sitio web institucional: www.institucion.edu.co</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Secretaría académica · contacto@institucion.edu.co</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Redes sociales institucionales:</span>
+          <span class="px-3 py-1 rounded bg-surface border border-outline-variant font-label text-label-sm text-secondary" data-design-text-token="label-sm">Canales Oficiales</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
