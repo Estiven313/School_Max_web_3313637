@@ -11,6 +11,7 @@
     GRADES: 'schoolmax_grades_v1',
     BULLETINS: 'schoolmax_bulletins_v1',
     REPORTS: 'schoolmax_reports_v1',
+    SETTINGS: 'schoolmax_settings_v1',
     SESSION: 'schoolmax_session_v1',
     REMEMBERED_USER: 'schoolmax_remembered_user_v1',
     THEME: 'schoolmax_theme_v1'
@@ -58,7 +59,8 @@
     reports: [
       { id: 'REP-01', title: 'Reporte de Rendimiento Académico Consolidado', filter: 'Todos los grados · Periodo 1 - 2025' },
       { id: 'REP-02', title: 'Reporte de Cobertura y Matrículas', filter: '10° Grado - Grupo A · Periodo 1 - 2025' }
-    ]
+    ],
+    settings: { activePeriod: '2025-1' }
   };
 
   function clone(obj) {
@@ -154,6 +156,20 @@
     }
   }
 
+  function getSettings() {
+    const savedSettings = loadData(STORAGE_KEYS.SETTINGS, DEFAULT_DATA.settings);
+    return savedSettings && typeof savedSettings === 'object'
+      ? { ...DEFAULT_DATA.settings, ...savedSettings }
+      : clone(DEFAULT_DATA.settings);
+  }
+
+  function setSettings(settings) {
+    saveData(STORAGE_KEYS.SETTINGS, settings);
+    document.querySelectorAll('[data-active-period]').forEach((el) => {
+      el.textContent = settings.activePeriod;
+    });
+  }
+
   function getTheme() {
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   }
@@ -191,6 +207,19 @@
   }
 
   function initShell() {
+    const pageName = global.location.pathname.split('/').pop().toLowerCase();
+    const appPages = global.location.pathname.toLowerCase().includes('/pages/');
+    const availablePages = ['boletines.html', 'reportes.html', 'iniciar-sesion.html', 'recuperar-contrasena.html'];
+
+    if (appPages && !availablePages.includes(pageName)) {
+      global.location.replace('boletines.html');
+    }
+
+    const settings = getSettings();
+    document.querySelectorAll('[data-active-period]').forEach((el) => {
+      el.textContent = settings.activePeriod;
+    });
+
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener('click', toggleTheme);
     });
@@ -208,29 +237,63 @@
     const backdrop = document.getElementById('sidebar-backdrop');
 
     if (sidebar && menuBtn && backdrop) {
+      const isMobile = () => global.matchMedia('(max-width: 1023px)').matches;
+      const updateMenuButton = (expanded) => {
+        menuBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', expanded ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        const icon = menuBtn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = expanded ? 'close' : 'menu';
+      };
+
       const closeMenu = () => {
         sidebar.classList.remove('is-open');
+        sidebar.classList.remove('is-collapsed');
         backdrop.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
+        updateMenuButton(false);
       };
 
       const openMenu = () => {
-        sidebar.classList.add('is-open');
-        backdrop.classList.remove('hidden');
-        menuBtn.setAttribute('aria-expanded', 'true');
+        if (isMobile()) {
+          sidebar.classList.add('is-open');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.remove('is-collapsed');
+        }
+        updateMenuButton(true);
       };
 
+      updateMenuButton(!isMobile());
       menuBtn.addEventListener('click', () => {
-        if (sidebar.classList.contains('is-open')) {
+        const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        if (!isExpanded) {
+          openMenu();
+        } else if (isMobile()) {
           closeMenu();
         } else {
-          openMenu();
+          sidebar.classList.add('is-collapsed');
+          updateMenuButton(false);
         }
       });
 
       backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar.classList.contains('is-open')) closeMenu();
+      });
       sidebar.querySelectorAll('nav a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', () => {
+          if (isMobile()) closeMenu();
+        });
+      });
+
+      global.addEventListener('resize', () => {
+        if (!isMobile()) {
+          sidebar.classList.remove('is-open');
+          backdrop.classList.add('hidden');
+          updateMenuButton(!sidebar.classList.contains('is-collapsed'));
+        } else {
+          sidebar.classList.remove('is-collapsed');
+          updateMenuButton(sidebar.classList.contains('is-open'));
+        }
       });
     }
 
@@ -261,6 +324,8 @@
     getSession,
     setSession,
     clearSession,
+    getSettings,
+    setSettings,
     getTheme,
     setTheme: applyTheme,
     toggleTheme

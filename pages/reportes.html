@@ -15,9 +15,9 @@
   <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/40 lg:hidden" aria-hidden="true"></div>
   <div class="min-h-screen flex">
     <!-- Persistent Sidebar Navigation -->
-    <aside class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+    <aside id="primary-sidebar" class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
       <div class="flex flex-col gap-6 p-5">
-        <a href="panel-principal.html" class="flex items-center gap-3 px-2">
+        <a href="boletines.html" class="flex items-center gap-3 px-2">
           <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-11 w-auto object-contain">
           <div class="flex flex-col">
             <span class="font-headline text-title-md text-secondary" data-design-text-token="title-md">SCHOOL MAX</span>
@@ -26,26 +26,36 @@
         </a>
 
         <nav aria-label="Módulos del sistema" class="flex flex-col gap-1">
-          <a href="panel-principal.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
-            <span data-design-text-token="label-lg">Panel Principal</span>
-          </a>
-          <a href="usuarios.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span>Panel Principal</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
-            <span data-design-text-token="label-lg">Usuarios</span>
-          </a>
-          <a href="matriculas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span>Usuarios</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_reg</span>
-            <span data-design-text-token="label-lg">Matrículas</span>
-          </a>
-          <a href="cursos.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span>Matrículas</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
-            <span data-design-text-token="label-lg">Cursos</span>
-          </a>
-          <a href="notas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span>Cursos</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span>
-            <span data-design-text-token="label-lg">Notas</span>
-          </a>
+            <span>Notas</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
           <a href="boletines.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
             <span data-design-text-token="label-lg">Boletines</span>
@@ -54,6 +64,12 @@
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-lg">Reportes</span>
           </a>
+          <div role="link" aria-disabled="true" tabindex="-1" title="Módulo no disponible" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant opacity-50 cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Configuración</span>
+            <span class="material-symbols-outlined ml-auto text-title-md" aria-hidden="true">lock</span>
+            <span class="sr-only">No disponible</span>
+          </div>
         </nav>
       </div>
 
@@ -74,12 +90,12 @@
       <!-- Sticky Top Header -->
       <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high">
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-controls="primary-sidebar" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
           <div class="flex flex-col">
             <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Informes y Reportes</h1>
-            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: 2025-1 · Módulo de estadísticas institucionales</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: <span data-active-period>2025-1</span> · Módulo de estadísticas institucionales</span>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -102,7 +118,6 @@
             <select id="report-type" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <option value="Reporte de Rendimiento Académico Consolidado">Reporte de Rendimiento Académico Consolidado</option>
               <option value="Reporte de Cobertura y Matrículas">Reporte de Cobertura y Matrículas</option>
-              <option value="Reporte de Asistencia por Curso">Reporte de Asistencia por Curso</option>
             </select>
           </div>
 
@@ -131,22 +146,22 @@
               <span class="font-label text-label-md text-on-surface">4. Vista previa de reporte</span>
               <span id="report-records-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">245 Registros listos</span>
             </div>
-            <div class="rounded border border-outline-variant bg-surface-container-low p-5 grid grid-cols-4 gap-4 items-end min-h-40">
+            <div class="rounded border border-outline-variant bg-surface-container-low p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-end min-h-40">
               <div class="flex flex-col items-center gap-2">
                 <span id="bar-bajo" class="font-label text-label-sm text-on-surface-variant tabular-nums">12%</span>
-                <div class="w-full h-12 rounded bg-surface-container-highest flex items-center justify-center font-label text-label-sm text-on-surface-variant">Bajo</div>
+                <div id="bar-column-bajo" class="w-full min-h-2 rounded bg-surface-container-highest flex items-center justify-center font-label text-label-sm text-on-surface-variant"><span id="label-bajo">Bajo</span></div>
               </div>
               <div class="flex flex-col items-center gap-2">
                 <span id="bar-basico" class="font-label text-label-sm text-on-surface-variant tabular-nums">26%</span>
-                <div class="w-full h-16 rounded bg-secondary-container flex items-center justify-center font-label text-label-sm text-on-secondary-container">Básico</div>
+                <div id="bar-column-basico" class="w-full min-h-2 rounded bg-secondary-container flex items-center justify-center font-label text-label-sm text-on-secondary-container"><span id="label-basico">Básico</span></div>
               </div>
               <div class="flex flex-col items-center gap-2">
                 <span id="bar-alto" class="font-label text-label-sm text-on-surface-variant tabular-nums">38%</span>
-                <div class="w-full h-24 rounded bg-primary-container flex items-center justify-center font-label text-label-sm text-on-primary-container">Alto</div>
+                <div id="bar-column-alto" class="w-full min-h-2 rounded bg-primary-container flex items-center justify-center font-label text-label-sm text-on-primary-container"><span id="label-alto">Alto</span></div>
               </div>
               <div class="flex flex-col items-center gap-2">
                 <span id="bar-superior" class="font-label text-label-sm text-primary font-bold tabular-nums">24%</span>
-                <div class="w-full h-28 rounded bg-primary flex items-center justify-center font-label text-label-sm text-on-primary">Superior</div>
+                <div id="bar-column-superior" class="w-full min-h-2 rounded bg-primary flex items-center justify-center font-label text-label-sm text-on-primary"><span id="label-superior">Superior</span></div>
               </div>
             </div>
           </div>

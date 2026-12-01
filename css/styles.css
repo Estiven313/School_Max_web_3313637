@@ -184,6 +184,15 @@ dialog[open] {
 }
 
 /* Responsive mobile sidebar overlay */
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), margin-left 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
 @media (max-width: 1023px) {
   .app-sidebar {
     position: fixed;
@@ -200,7 +209,23 @@ dialog[open] {
   }
 }
 
+@media (min-width: 1024px) {
+  .app-sidebar.is-collapsed {
+    margin-left: -16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar {
+    transition-duration: 0.01ms;
+  }
+}
+
 /* Print styles for boletines and reportes */
+#bulletin-print-area {
+  display: none;
+}
+
 @media print {
   :root,
   html.dark {
@@ -221,5 +246,49 @@ dialog[open] {
 
   main {
     padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #bulletin-print-area,
+  #bulletin-print-area * {
+    visibility: visible !important;
+  }
+
+  #bulletin-print-area {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #171D1D !important;
+    font-family: Arial, sans-serif;
+  }
+
+  #bulletin-print-area h1 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  #bulletin-print-area table {
+    width: 100%;
+    margin: 24px 0;
+    border-collapse: collapse;
+  }
+
+  #bulletin-print-area th,
+  #bulletin-print-area td {
+    padding: 10px;
+    border: 1px solid #6F7978;
+    text-align: left;
+  }
+
+  #bulletin-print-area .print-note {
+    margin-top: 40px;
+    color: #3F4948;
+    font-size: 12px;
   }
 }
