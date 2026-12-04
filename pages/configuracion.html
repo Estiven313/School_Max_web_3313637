@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración — School MAX</title>
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo-school-max.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background text-on-background font-body">
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/40 lg:hidden" aria-hidden="true"></div>
+  <div class="min-h-screen flex">
+    <aside id="primary-sidebar" class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+      <div class="flex flex-col gap-6 p-5">
+        <a href="panel-principal.html" class="flex items-center gap-3 px-2">
+          <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-11 w-auto object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary">SCHOOL MAX</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Gestión Escolar</span>
+          </div>
+        </a>
+        <nav aria-label="Módulos del sistema" class="flex flex-col gap-1">
+          <a href="panel-principal.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span>Panel Principal</span>
+          </a>
+          <a href="usuarios.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span><span>Usuarios</span>
+          </a>
+          <a href="matriculas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_reg</span><span>Matrículas</span>
+          </a>
+          <a href="cursos.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span><span>Cursos</span>
+          </a>
+          <a href="notas.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grading</span><span>Notas</span>
+          </a>
+          <a href="boletines.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span><span>Boletines</span>
+          </a>
+          <a href="reportes.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span>Reportes</span>
+          </a>
+          <a href="configuracion.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span>Configuración</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-5 border-t border-outline-variant flex flex-col gap-3">
+        <a href="../index.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span><span>Portal Institucional</span>
+        </a>
+        <a href="iniciar-sesion.html" data-logout class="flex items-center gap-2.5 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span><span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-controls="primary-sidebar" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-primary">Configuración</h1>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Preferencias generales del sistema</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-theme-toggle aria-label="Cambiar a tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container-high font-label text-label-sm transition-colors duration-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span data-theme-label class="hidden sm:inline">Oscuro</span>
+          </button>
+          <span id="header-role-badge" class="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Rol: Administrador</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-gutter-lg">
+        <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-2">
+          <h2 class="font-headline text-title-lg text-primary">Periodo lectivo</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Selecciona el periodo que se mostrará como activo en los módulos del sistema.</p>
+        </section>
+
+        <div id="settings-toast" class="hidden" role="status"></div>
+
+        <form id="settings-form" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-5 max-w-2xl">
+          <label for="active-period" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Periodo lectivo activo</span>
+            <select id="active-period" required class="rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="2025-1">2025-1</option>
+              <option value="2025-2">2025-2</option>
+              <option value="2026-1">2026-1</option>
+            </select>
+          </label>
+          <div class="border-t border-outline-variant pt-4 flex justify-end">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span class="font-label text-label-lg">Guardar configuración</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/configuracion.js"></script>
+</body>
+</html>

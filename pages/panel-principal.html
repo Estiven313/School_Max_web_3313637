@@ -15,7 +15,7 @@
   <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-on-surface/40 lg:hidden" aria-hidden="true"></div>
   <div class="min-h-screen flex">
     <!-- Persistent Sidebar Navigation -->
-    <aside class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
+    <aside id="primary-sidebar" class="app-sidebar w-64 shrink-0 bg-surface border-r border-outline-variant min-h-screen flex flex-col justify-between">
       <div class="flex flex-col gap-6 p-5">
         <a href="panel-principal.html" class="flex items-center gap-3 px-2">
           <img src="../assets/img/logo-school-max.jpg" alt="Logo School MAX" class="logo-brand h-11 w-auto object-contain">
@@ -54,6 +54,10 @@
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-lg">Reportes</span>
           </a>
+          <a href="configuracion.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Configuración</span>
+          </a>
         </nav>
       </div>
 
@@ -74,12 +78,12 @@
       <!-- Sticky Top Header -->
       <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high">
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-controls="primary-sidebar" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
           <div class="flex flex-col">
             <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Panel Principal</h1>
-            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: 2025-1</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Periodo Lectivo Activo: <span data-active-period>2025-1</span></span>
           </div>
         </div>
         <div class="flex items-center gap-3">
@@ -100,7 +104,7 @@
           <div class="flex flex-col gap-1">
             <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">¡Bienvenido a SCHOOL MAX!</h2>
             <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-              Resumen académico y operativo del periodo lectivo activo 2025-1.
+              Resumen académico y operativo del periodo lectivo activo <span data-active-period>2025-1</span>.
             </p>
           </div>
           <a href="matriculas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-verde-oscuro transition-colors duration-state-change shrink-0">

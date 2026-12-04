@@ -24,6 +24,7 @@ stitch_panel_administrativo_web/
 │   ├── notas.js                    # Planilla y CRUD de calificaciones por periodo
 │   ├── boletines.js                # Generación y descarga de boletines
 │   ├── reportes.js                 # Generación y exportación CSV de informes
+│   ├── configuracion.js            # Preferencias generales del sistema
 │   └── portal-familia.js           # Portal de consulta para estudiantes y acudientes
 └── pages/
     ├── iniciar-sesion.html
@@ -35,6 +36,7 @@ stitch_panel_administrativo_web/
     ├── notas.html
     ├── boletines.html
     ├── reportes.html
+    ├── configuracion.html
     └── portal-familia.html
 ```
 
