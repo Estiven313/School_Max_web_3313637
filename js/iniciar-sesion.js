@@ -67,9 +67,7 @@
         loggedInAt: new Date().toISOString()
       });
 
-      window.location.href = roleSelect.value === 'familia'
-        ? 'portal-familia.html'
-        : 'panel-principal.html';
+      window.location.href = 'boletines.html';
     });
   });
 })();

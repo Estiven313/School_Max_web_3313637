@@ -207,6 +207,14 @@
   }
 
   function initShell() {
+    const pageName = global.location.pathname.split('/').pop().toLowerCase();
+    const appPages = global.location.pathname.toLowerCase().includes('/pages/');
+    const availablePages = ['boletines.html', 'reportes.html', 'iniciar-sesion.html', 'recuperar-contrasena.html'];
+
+    if (appPages && !availablePages.includes(pageName)) {
+      global.location.replace('boletines.html');
+    }
+
     const settings = getSettings();
     document.querySelectorAll('[data-active-period]').forEach((el) => {
       el.textContent = settings.activePeriod;

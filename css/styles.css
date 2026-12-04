@@ -209,6 +209,14 @@ dialog[open] {
 }
 
 @media (min-width: 1024px) {
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
   .app-sidebar.is-collapsed {
     margin-left: -16rem;
   }

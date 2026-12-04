@@ -14,16 +14,16 @@ stitch_panel_administrativo_web/
 │   └── styles.css                  # Estilos globales compartidos (variables, modales, toasts, responsive, impresión)
 ├── js/
 │   ├── tailwind-config.js          # Configuración compartida de diseño Tailwind CSS
-│   ├── app.js                      # Núcleo compartido: persistencia localStorage, sesión, toasts, navegación móvil
-│   ├── iniciar-sesion.js           # Autenticación y redirección por rol
+│   ├── app.js                      # Núcleo compartido: persistencia localStorage, sesión y módulos habilitados
+│   ├── iniciar-sesion.js           # Inicio de sesión y acceso a módulos habilitados
 │   ├── recuperar-contrasena.js     # Flujo de recuperación de acceso
 │   ├── panel-principal.js          # Cálculo dinámico de KPIs del dashboard
 │   ├── usuarios.js                 # CRUD de usuarios
 │   ├── matriculas.js               # Flujo secuencial y CRUD de matrículas
 │   ├── cursos.js                   # Directorio y CRUD de cursos
 │   ├── notas.js                    # Planilla y CRUD de calificaciones por periodo
-│   ├── boletines.js                # Generación y descarga de boletines
-│   ├── reportes.js                 # Generación y exportación CSV de informes
+│   ├── boletines.js                # Boletines de demostración: revisión, publicación e impresión
+│   ├── reportes.js                 # Reportes de demostración: filtros, gráficas, CSV e impresión
 │   ├── configuracion.js            # Preferencias generales del sistema
 │   └── portal-familia.js           # Portal de consulta para estudiantes y acudientes
 └── pages/
@@ -43,5 +43,5 @@ stitch_panel_administrativo_web/
 ## Uso
 
 1. Abre `index.html` en tu navegador (o sirve la carpeta con un servidor local como Live Server).
-2. Haz clic en **Iniciar sesión** para acceder como **Administrador / Docente** (`pages/panel-principal.html`) o **Estudiante / Acudiente** (`pages/portal-familia.html`).
-3. Todos los módulos CRUD persisten cambios en `localStorage`.
+2. Haz clic en **Iniciar sesión** para entrar a los módulos habilitados: **Boletines** y **Reportes**.
+3. Boletines y reportes usan registros simulados; sus historiales se guardan en `localStorage`. Puedes imprimirlos o guardarlos como PDF desde el diálogo del navegador, y descargar los reportes en CSV. No usar estos datos para decisiones oficiales.
